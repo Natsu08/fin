@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>OBV Lab</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="shell">
+    <header class="topbar">
+      <div>
+        <p class="eyebrow">MARKET ANALYTICS</p>
+        <h1>OBV <span>Lab</span></h1>
+      </div>
+      <form id="controls" class="controls">
+        <label>Ticker <input id="ticker" value="AAPL" maxlength="12" autocomplete="off" /></label>
+        <label>Timeframe <select id="timeframe"><option value="30m">30 min</option><option value="1h">1 hour</option><option value="2h">2 hours</option><option value="4h">4 hours</option><option value="1d" selected>1 day</option></select></label>
+        <label>OBV SMA <input id="period" type="number" value="20" min="2" max="200" /></label>
+        <button type="submit">Load chart</button>
+      </form>
+    </header>
+
+    <section class="summary">
+      <div><span class="label">SYMBOL</span><strong id="symbol">AAPL</strong></div>
+      <div><span class="label">LAST CLOSE</span><strong id="close">—</strong></div>
+      <div><span class="label">CHANGE</span><strong id="change">—</strong></div>
+      <div><span class="label">OBV TREND</span><strong id="trend">—</strong></div>
+      <p id="status" class="status">Ready</p>
+    </section>
+
+    <section class="chart-card">
+      <div class="pane-heading"><span>PRICE</span><span id="range">Daily · 6 months</span></div>
+      <canvas id="priceChart" aria-label="Stock price chart"></canvas>
+      <div class="pane-heading indicator-heading"><span>ON-BALANCE VOLUME</span><span class="legend"><i class="obv-dot"></i> OBV <i class="sma-dot"></i> SMA(<b id="periodLabel">20</b>)</span></div>
+      <canvas id="obvChart" aria-label="OBV and OBV SMA chart"></canvas>
+      <div class="axis-note">Data is for analysis and educational use only.</div>
+    </section>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>
